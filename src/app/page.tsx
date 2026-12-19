@@ -1,6 +1,7 @@
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Hero from '@/components/sections/Hero';
+import VideoShowcase from '@/components/sections/VideoShowcase';
 import Introduction from '@/components/sections/Introduction';
 import WhatIsAEIS from '@/components/sections/WhatIsAEIS';
 import WhyChooseUs from '@/components/sections/WhyChooseUs';
@@ -17,6 +18,7 @@ export default function Home() {
       <Navbar />
       <main id="main" className="overflow-x-clip">
         <Hero />
+        <VideoShowcase />
         <Introduction />
         <WhatIsAEIS />
         <WhyChooseUs />
