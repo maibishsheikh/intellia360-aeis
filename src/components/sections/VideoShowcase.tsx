@@ -1,20 +1,33 @@
 import Reveal from '@/components/ui/Reveal';
-import SectionHeading from '@/components/ui/SectionHeading';
+import SectionHeadingHome from '@/components/ui/SectionHeadingHome';
 
 export default function VideoShowcase() {
   return (
-    <section aria-labelledby="video-showcase-title" className="section bg-white">
+    <section aria-labelledby="video-showcase-title" className="chapter-white section relative">
       <div className="container-page">
-        <SectionHeading
-          id="video-showcase-title"
-          eyebrow="Introduction"
-          align="center"
-          title="Discover the Intellia360 AEIS Learning Experience"
-          description="See how our structured lessons, guided practice, and personalised support help students build confidence for the AEIS admissions exercise."
-        />
+        {/* Asymmetric masthead: heading holds the left, the description sits in a
+            narrow right column so the two never read as a centred template block. */}
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-7">
+            <SectionHeadingHome
+              id="video-showcase-title"
+              index="02"
+              eyebrow="Introduction"
+              title="Discover the Intellia360 AEIS Learning Experience"
+              className="[&>h2]:max-w-[17ch]"
+            />
+          </div>
+          <div className="lg:col-span-5 lg:pt-4">
+            <Reveal delay={0.1} className="body text-muted">
+              See how our structured lessons, guided practice, and personalised support help students build
+              confidence for the AEIS admissions exercise.
+            </Reveal>
+          </div>
+        </div>
 
-        <Reveal delay={0.1} className="mx-auto mt-10 max-w-4xl">
-          <div className="overflow-hidden rounded-[2rem] bg-black shadow-lift">
+        <Reveal delay={0.15} className="mt-12">
+          <div className="rule-h" />
+          <div className="mt-8 overflow-hidden rounded-[1.25rem] bg-[#0e1240] ring-1 ring-line">
             <video
               controls
               preload="metadata"

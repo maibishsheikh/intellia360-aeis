@@ -7,6 +7,7 @@ import '@fontsource/plus-jakarta-sans/600.css';
 import '@fontsource/plus-jakarta-sans/700.css';
 import '@fontsource/plus-jakarta-sans/800.css';
 import MotionProvider from '@/components/ui/MotionProvider';
+import PageTransition from '@/components/ui/PageTransition';
 import { siteConfig } from '@/config/site';
 import "./globals.css";
 
@@ -65,7 +66,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to main content
         </a>
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <PageTransition />
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );

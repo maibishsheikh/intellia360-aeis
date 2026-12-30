@@ -25,6 +25,9 @@ const challenges: Challenge[] = [
 ];
 
 const COL = { h: "#6a3cf0", t: "#3647d4", o: "#c2740f" };
+// Darker shades for the + / - controls: the display colours above do not
+// carry enough contrast for white text or for small text on white.
+const BTN = { h: "#5228d6", t: "#2a37b0", o: "#9a5c0b" };
 
 function HundredBlock({ x, y, onClick }: { x: number; y: number; onClick?: () => void }) {
   return (
@@ -149,11 +152,11 @@ export default function PlaceValueSim({ onComplete, color }: Props) {
 
         <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-sm">
           <span className="rounded-lg px-3 py-1 font-mono font-bold" style={{ backgroundColor: `${COL.h}14`, color: COL.h }}>{hundreds}×100={hundreds * 100}</span>
-          <span className="text-line">+</span>
+          <span className="text-muted">+</span>
           <span className="rounded-lg px-3 py-1 font-mono font-bold" style={{ backgroundColor: `${COL.t}14`, color: COL.t }}>{tens}×10={tens * 10}</span>
-          <span className="text-line">+</span>
+          <span className="text-muted">+</span>
           <span className="rounded-lg px-3 py-1 font-mono font-bold" style={{ backgroundColor: `${COL.o}14`, color: COL.o }}>{ones}×1={ones}</span>
-          <span className="text-line">=</span>
+          <span className="text-muted">=</span>
           <span className="rounded-lg bg-mist px-3 py-1 font-mono font-bold text-ink">{totalValue}</span>
         </div>
       </div>
@@ -161,9 +164,9 @@ export default function PlaceValueSim({ onComplete, color }: Props) {
       {/* +/- controls */}
       <div className="mb-4 grid grid-cols-3 gap-3">
         {[
-          { label: "Hundred", add: addHundred, remove: removeHundred, disabled: hundreds === 0, c: COL.h },
-          { label: "Ten", add: addTen, remove: removeTen, disabled: tens === 0, c: COL.t },
-          { label: "One", add: addOne, remove: removeOne, disabled: ones === 0, c: COL.o },
+          { label: "Hundred", add: addHundred, remove: removeHundred, disabled: hundreds === 0, c: BTN.h },
+          { label: "Ten", add: addTen, remove: removeTen, disabled: tens === 0, c: BTN.t },
+          { label: "One", add: addOne, remove: removeOne, disabled: ones === 0, c: BTN.o },
         ].map((ctl) => (
           <div key={ctl.label} className="flex flex-col gap-2">
             <button onClick={ctl.add} className="learn-btn text-white" style={{ backgroundColor: ctl.c }}>+ {ctl.label}</button>
