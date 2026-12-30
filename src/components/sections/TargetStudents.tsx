@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import Reveal from '@/components/ui/Reveal';
 import SectionHeading from '@/components/ui/SectionHeading';
+import Tilt3D from '@/components/ui/Tilt3D';
+import PhotoReveal from '@/components/ui/PhotoReveal';
 import { audiences } from '@/data/programme';
 import youngGraduate from '../../../public/images/young-graduate.jpg';
 
@@ -16,7 +18,8 @@ export default function TargetStudents() {
             description="Our programme is designed for:"
           />
           <Reveal delay={0.1} className="relative mt-8">
-            <div className="relative aspect-[4/3.6] overflow-hidden rounded-[2rem] shadow-lift">
+            <PhotoReveal className="relative aspect-[4/3.6] overflow-hidden rounded-[1.25rem]" delay={0.05}>
+            <div className="relative h-full w-full">
               <Image
                 src={youngGraduate}
                 alt="Young primary school student smiling in a graduation cap and gown"
@@ -30,6 +33,7 @@ export default function TargetStudents() {
                 Every learner starts from a different place. We start from theirs.
               </p>
             </div>
+            </PhotoReveal>
           </Reveal>
         </div>
 
@@ -39,8 +43,9 @@ export default function TargetStudents() {
               as="li"
               key={title}
               delay={(i % 2) * 0.1}
-              className={i === audiences.length - 1 ? 'sm:col-span-2' : ''}
+              className={i === audiences.length - 1 ? 'h-full sm:col-span-2' : 'h-full'}
             >
+              <Tilt3D className="h-full" max={5}>
               <article className="group flex h-full items-start gap-4 rounded-3xl border border-line bg-mist p-6 transition duration-300 hover:border-lavender hover:bg-white hover:shadow-lift">
                 <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white text-royal shadow-sm transition-colors group-hover:bg-royal group-hover:text-white">
                   <Icon aria-hidden size={22} strokeWidth={1.9} />
@@ -50,6 +55,7 @@ export default function TargetStudents() {
                   <p className="mt-1 text-[15px] leading-relaxed text-muted">{description}</p>
                 </div>
               </article>
+              </Tilt3D>
             </Reveal>
           ))}
         </ul>

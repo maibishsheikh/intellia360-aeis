@@ -48,9 +48,12 @@ function buildRedirects(): Redirect[] {
 }
 
 const nextConfig: NextConfig = {
-  images: { remotePatterns: [{ protocol: 'https', hostname: 'images.unsplash.com' }] },
-  async redirects() {
-    return buildRedirects();
+  // Static export: `npm run build` emits an out/ directory that any static host
+  // can serve with no Node runtime.
+  output: 'export',
+  images: {
+    unoptimized: true,
+    remotePatterns: [{ protocol: 'https', hostname: 'images.unsplash.com' }],
   },
 };
 

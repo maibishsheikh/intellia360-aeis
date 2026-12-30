@@ -63,14 +63,20 @@ export default function SubjectCard({ level, subject, modules, index }: Props) {
           <p className="text-[15px] leading-relaxed text-muted">{subject.description}</p>
 
           <div className="mt-4 flex items-center gap-2 text-sm font-semibold text-ink">
-            <span className="rounded-full px-2.5 py-1 text-xs" style={{ backgroundColor: `${subject.color}15`, color: subject.color }}>
-              {availableCount} / {totalCount} modules available
-            </span>
+            {availableCount > 0 ? (
+              <span className="rounded-full px-2.5 py-1 text-xs" style={{ backgroundColor: `${subject.color}15`, color: subject.color }}>
+                {availableCount} / {totalCount} modules available
+              </span>
+            ) : (
+              <span className="rounded-full bg-mist px-2.5 py-1 text-xs text-muted">Modules coming soon</span>
+            )}
           </div>
 
-          <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold" style={{ color: subject.color }}>
-            Browse modules <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5" />
-          </span>
+          {availableCount > 0 && (
+            <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold" style={{ color: subject.color }}>
+              Browse modules <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+            </span>
+          )}
         </div>
       </Link>
     </motion.div>

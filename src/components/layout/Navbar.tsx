@@ -14,13 +14,12 @@ export default function Navbar() {
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Drawer: lock page scroll, close on Escape, manage focus.
   useEffect(() => {
     if (!open) return;
     const toggle = toggleRef.current;
@@ -39,61 +38,64 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <header
-      className={`on-dark fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
-        scrolled
-          ? 'bg-[#1a0947]/80 shadow-[0_10px_30px_-15px_rgb(0_0_0/0.5)] backdrop-blur-xl'
-          : 'bg-transparent'
-      }`}
-    >
-      <nav aria-label="Main navigation" className="container-page flex h-18 items-center justify-between gap-6 lg:h-20">
-        <a href="#home" aria-label="Intellia360 AEIS – back to top" className="rounded-lg">
-          <Logo />
-        </a>
+    <header className="on-dark fixed inset-x-0 top-0 z-50">
+      <div className={`container-page transition-all duration-500 ease-out ${scrolled ? 'pt-3' : 'pt-0'}`}>
+        <nav
+          aria-label="Main navigation"
+          className={`flex items-center justify-between gap-6 transition-all duration-500 ease-out ${
+            scrolled
+              ? 'nav-pill mx-auto h-16 max-w-5xl px-4 sm:px-5'
+              : 'h-20 border-b border-transparent px-0'
+          }`}
+        >
+          <a href="#home" aria-label="Intellia360 AEIS – back to top" className="rounded-lg">
+            <Logo />
+          </a>
 
-        <ul className="hidden items-center gap-1 lg:flex">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="group relative rounded-full px-4 py-2 text-[15px] font-medium text-white/80 transition-colors hover:text-white"
-              >
-                {link.label}
-                <span
-                  aria-hidden
-                  className="absolute inset-x-4 -bottom-0.5 h-px origin-left scale-x-0 bg-lavender transition-transform duration-300 group-hover:scale-x-100"
-                />
-              </a>
-            </li>
-          ))}
-        </ul>
+          <ul className="hidden items-center gap-1 lg:flex">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className="group relative rounded-full px-3.5 py-2 text-[13px] font-semibold tracking-[0.02em] text-white/75 transition-colors hover:text-white"
+                >
+                  {link.label}
+                  <span
+                    aria-hidden
+                    className="absolute inset-x-3.5 bottom-1 h-px origin-left scale-x-0 bg-lavender transition-transform duration-300 group-hover:scale-x-100"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
 
-        <div className="flex items-center gap-3">
-          <span className="hidden sm:block">
-            <Button href="#contact" intent="demo" variant="light" size="md">
-              Get Started
-            </Button>
-          </span>
-          <button
-            ref={toggleRef}
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-label="Open menu"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            className="grid size-11 place-items-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur transition hover:bg-white/20 lg:hidden"
-          >
-            <Menu aria-hidden size={20} />
-          </button>
-        </div>
-      </nav>
+          <div className="flex items-center gap-3">
+            <span className="hidden sm:block">
+              <Button href="#contact" intent="demo" variant="light" size="md">
+                Get Started
+              </Button>
+            </span>
+            <button
+              ref={toggleRef}
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-label="Open menu"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              className="grid size-11 place-items-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur transition hover:bg-white/20 lg:hidden"
+            >
+              <Menu aria-hidden size={20} />
+            </button>
+          </div>
+        </nav>
+      </div>
 
       <AnimatePresence>
         {open && (
           <>
             <motion.div
               key="overlay"
-              className="fixed inset-0 z-50 bg-[#0b0626]/60 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-50 bg-[#0b0626]/70 backdrop-blur-sm lg:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}

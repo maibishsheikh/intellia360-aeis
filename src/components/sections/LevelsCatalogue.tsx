@@ -3,11 +3,9 @@
 import Link from 'next/link';
 import { ArrowRight, Lock, Calculator, BookOpen, type LucideIcon } from 'lucide-react';
 import Reveal from '@/components/ui/Reveal';
-import SectionHeading from '@/components/ui/SectionHeading';
+import SectionHeadingHome from '@/components/ui/SectionHeadingHome';
 import AvailabilityBadge from '@/components/catalogue/AvailabilityBadge';
-import {
-  catalogue, levelsByStage, getSubjectsForLevel, getModulesFor,
-} from '@/data/catalogue';
+import { levelsByStage, getSubjectsForLevel, getModulesFor } from '@/data/catalogue';
 import type { LearningLevel, LearningSubject } from '@/data/catalogue/types';
 
 /** Homepage catalogue — levels first, subjects nested under each. */
@@ -30,30 +28,37 @@ export default function LevelsCatalogue() {
   const grouped = levelsByStage();
 
   return (
-    <section id="catalogue" aria-labelledby="catalogue-title" className="section bg-mist">
+    <section id="catalogue" aria-labelledby="catalogue-title" className="chapter-mist section">
       <div className="container-page">
-        <SectionHeading
-          id="catalogue-title"
-          align="center"
-          eyebrow="Our Catalogue"
-          title="Browse by AEIS admission level"
-          description="Pick the level your child is preparing for — each level opens its own set of subject modules. Levels are labelled honestly as Available, Coming soon or Planned."
-        />
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-7">
+            <SectionHeadingHome
+              id="catalogue-title"
+              eyebrow="Our Catalogue"
+              title="Browse by AEIS admission level"
+              className="[&>h2]:max-w-[16ch]"
+            />
+          </div>
+          <div className="lg:col-span-5 lg:pt-3">
+            <Reveal delay={0.1} className="body text-muted">
+              Pick the level your child is preparing for — each level opens its own set of subject modules. Levels are
+              labelled honestly as Available, Coming soon or Planned.
+            </Reveal>
+          </div>
+        </div>
 
-        <div className="mt-14 space-y-12">
+        <div className="mt-16 space-y-14">
           {grouped.map(({ stage, items }) => (
             <div key={stage}>
-              <div className="mb-5 flex items-end justify-between gap-4 border-b border-line/70 pb-3">
-                <div>
-                  <h3 className="text-xl font-extrabold text-ink">{stageTitle[stage]}</h3>
-                  <p className="text-sm text-muted">{stageSubtitle[stage]}</p>
+              <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-line pb-4">
+                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <h3 className="text-[1.35rem] font-extrabold tracking-tight text-ink">{stageTitle[stage]}</h3>
+                  <p className="text-[13.5px] text-muted">{stageSubtitle[stage]}</p>
                 </div>
-                <span className="text-xs font-bold uppercase tracking-[0.18em] text-muted">
-                  {items.length} levels
-                </span>
+                <span className="index-mark">{items.length} levels</span>
               </div>
 
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              <div className="grid gap-x-10 gap-y-2 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8">
                 {items.map((level, i) => (
                   <LevelCatalogueCard key={level.id} level={level} index={i} />
                 ))}
@@ -63,14 +68,20 @@ export default function LevelsCatalogue() {
         </div>
 
         {/* Honest scope note */}
-        <Reveal className="mx-auto mt-12 max-w-3xl">
-          <div className="rounded-2xl border border-line bg-white p-5 text-[13px] leading-relaxed text-muted">
+        <Reveal className="mt-16">
+          <div className="border-t border-line pt-6 text-[13px] leading-relaxed text-muted">
             <strong className="text-ink">Grade and target are separate.</strong>{' '}
-            The level on a module describes the learning content, not an admission guarantee.
-            The AEIS Primary admissions test assesses the level immediately below the one being
-            applied for — confirm the right level with official{' '}
-            <a href="https://www.moe.gov.sg" target="_blank" rel="noopener noreferrer" className="text-royal underline">MOE</a>{' '}and{' '}
-            <a href="https://www.seab.gov.sg" target="_blank" rel="noopener noreferrer" className="text-royal underline">SEAB</a>{' '}guidance.
+            The level on a module describes the learning content, not an admission guarantee. The AEIS Primary
+            admissions test assesses the level immediately below the one being applied for — confirm the right level
+            with official{' '}
+            <a href="https://www.moe.gov.sg" target="_blank" rel="noopener noreferrer" className="text-royal underline">
+              MOE
+            </a>{' '}
+            and{' '}
+            <a href="https://www.seab.gov.sg" target="_blank" rel="noopener noreferrer" className="text-royal underline">
+              SEAB
+            </a>{' '}
+            guidance.
           </div>
         </Reveal>
       </div>
@@ -85,30 +96,24 @@ function LevelCatalogueCard({ level, index }: { level: LearningLevel; index: num
   const available = level.availability === 'available';
 
   return (
-    <Reveal delay={index * 0.06} className="h-full">
-      <article
-        className="group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-line bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift motion-reduce:hover:translate-y-0"
-      >
-        {/* Status strip + code chip row */}
-        <div className="flex items-center justify-between gap-2 border-b border-line/70 px-5 py-4">
-          <span className="inline-flex items-center gap-2">
-            <span className="grid size-10 place-items-center rounded-xl bg-mist text-sm font-extrabold text-deep">
+    <Reveal delay={index * 0.05} className="h-full">
+      <article className="group flex h-full flex-col border-t border-ink/15 pt-4">
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <span className="block text-[2rem] font-extrabold leading-none tracking-[-0.04em] text-ink">
               {level.code}
             </span>
-            <span className="text-[15px] font-extrabold text-ink">{level.label}</span>
-          </span>
+            <span className="mt-1 block text-[13px] font-semibold text-muted">{level.label}</span>
+          </div>
           <AvailabilityBadge availability={level.availability} />
         </div>
 
-        {/* Subjects list */}
-        <div className="flex flex-1 flex-col gap-2 p-5">
-          <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted">
-            Subjects
-          </p>
+        <div className="mt-5 flex flex-1 flex-col">
+          <p className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-muted">Subjects</p>
           {subjects.length === 0 ? (
-            <p className="text-sm text-muted">No subjects yet.</p>
+            <p className="mt-2 text-sm text-muted">No subjects yet.</p>
           ) : (
-            <ul className="flex flex-1 flex-col gap-2">
+            <ul className="mt-2 flex flex-1 flex-col">
               {subjects.map((subject) => (
                 <li key={subject.id}>
                   <SubjectRow
@@ -126,22 +131,22 @@ function LevelCatalogueCard({ level, index }: { level: LearningLevel; index: num
 
           <Link
             href={`/learn/${level.id}`}
-            className={`mt-4 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors ${
-              available
-                ? 'bg-royal text-white hover:bg-royal-dark shadow-[0_10px_24px_-10px_rgb(106_60_240/0.6)]'
-                : 'border border-line text-muted hover:border-royal/50 hover:text-royal'
+            className={`mt-4 inline-flex min-h-10 max-sm:min-h-11 items-center justify-between gap-1.5 border-t border-line pt-3 text-[13px] font-semibold transition-colors ${
+              available ? 'text-royal hover:text-royal-dark' : 'text-muted hover:text-royal'
             }`}
             aria-label={`Open ${level.label} catalogue`}
           >
             {available ? (
               <>
                 Open {level.code}
-                <ArrowRight aria-hidden size={15} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+                <ArrowRight aria-hidden size={14} className="transition-transform duration-300 group-hover:translate-x-0.5" />
               </>
             ) : (
               <>
-                <Lock aria-hidden size={13} />
-                {level.availability === 'planned' ? 'Planned' : 'Coming soon'}
+                <span className="inline-flex items-center gap-1.5">
+                  <Lock aria-hidden size={12} />
+                  {level.availability === 'planned' ? 'Planned' : 'Coming soon'}
+                </span>
               </>
             )}
           </Link>
@@ -164,20 +169,12 @@ function SubjectRow({
 
   const content = (
     <div
-      className={`flex items-center gap-2.5 rounded-xl border px-3 py-2 transition-colors ${
-        launchable
-          ? 'border-line bg-white hover:border-royal/60'
-          : 'border-line/70 bg-mist text-muted'
+      className={`flex items-center gap-2 border-b border-line/70 py-2.5 max-sm:min-h-11 ${
+        launchable ? 'text-ink' : 'text-muted'
       }`}
-      style={launchable ? { borderColor: `${subject.color}33` } : {}}
     >
-      <span
-        className="grid size-7 shrink-0 place-items-center rounded-lg text-white"
-        style={{ backgroundColor: launchable ? subject.color : '#8a85a3' }}
-      >
-        <Icon aria-hidden size={14} />
-      </span>
-      <span className="flex-1 text-[13px] font-semibold text-ink">{subject.label}</span>
+      <Icon aria-hidden size={14} className={launchable ? 'text-royal' : 'text-muted/70'} />
+      <span className="flex-1 text-[13px] font-semibold">{subject.label}</span>
       <span className="text-[11px] font-semibold tabular-nums text-muted">
         {availableCount} / {moduleCount}
       </span>

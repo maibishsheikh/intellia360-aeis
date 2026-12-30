@@ -1,58 +1,85 @@
 import { Info } from 'lucide-react';
 import Reveal from '@/components/ui/Reveal';
-import SectionHeading from '@/components/ui/SectionHeading';
+import SectionHeadingHome from '@/components/ui/SectionHeadingHome';
 import { aeisLevels } from '@/data/programme';
 
 export default function WhatIsAEIS() {
   return (
-    <section id="aeis" aria-labelledby="aeis-title" className="section relative overflow-hidden bg-mist">
-      <div aria-hidden className="pointer-events-none absolute -right-40 top-10 size-96 rounded-full bg-lavender/40 blur-3xl" />
-      <div className="container-page relative">
-        <SectionHeading
-          id="aeis-title"
-          align="center"
-          eyebrow="What is AEIS?"
-          title="Understanding the AEIS Examination"
-          description="The Admissions Exercise for International Students (AEIS) is a Singapore Ministry of Education admissions exercise for international students seeking entry into government primary and secondary schools."
-        />
+    <section id="aeis" aria-labelledby="aeis-title" className="chapter-mist section relative overflow-hidden">
+      <div className="container-page">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+          {/* Heading and the scope note hold the left; the two level blocks stack right. */}
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-32">
+              <SectionHeadingHome
+                id="aeis-title"
+                index="04"
+                eyebrow="What is AEIS?"
+                title="Understanding the AEIS Examination"
+              />
+              <Reveal delay={0.1} className="body mt-6 text-muted">
+                The Admissions Exercise for International Students (AEIS) is a Singapore Ministry of Education
+                admissions exercise for international students seeking entry into government primary and secondary
+                schools.
+              </Reveal>
 
-        <div className="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-2">
-          {aeisLevels.map(({ icon: Icon, title, description, levels }, i) => (
-            <Reveal key={title} delay={i * 0.12}>
-              <article className="group relative h-full overflow-hidden rounded-[2rem] border border-line bg-white p-8 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift motion-reduce:hover:translate-y-0 sm:p-10">
-                <div aria-hidden className="absolute inset-x-0 top-0 h-1.5 bg-linear-to-r from-royal via-[#8b6bff] to-[#4863ff]" />
-                <div className="flex items-center gap-4">
-                  <span className="grid size-14 place-items-center rounded-2xl bg-lavender-soft text-royal transition-colors group-hover:bg-royal group-hover:text-white">
-                    <Icon aria-hidden size={26} strokeWidth={1.8} />
-                  </span>
-                  <div>
-                    <h3 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">{title}</h3>
-                    <p className="text-sm font-medium text-muted">{levels.length} admission levels</p>
-                  </div>
-                </div>
-                <p className="mt-5 text-[15px] leading-relaxed text-muted">{description}</p>
-                <ul className="mt-6 flex flex-wrap gap-2.5" aria-label={`${title} levels`}>
-                  {levels.map((level) => (
-                    <li
-                      key={level}
-                      className="rounded-full border border-lavender bg-lavender-soft/60 px-4 py-2 text-sm font-semibold text-deep"
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <ul className="grid gap-5 sm:grid-cols-2">
+              {aeisLevels.map(({ icon: Icon, title, description, levels }, i) => {
+                const dark = i === 0;
+                return (
+                  <Reveal as="li" key={title} delay={i * 0.1} className="h-full">
+                    <article
+                      className={`flex h-full flex-col rounded-xl p-7 sm:p-8 ${
+                        dark
+                          ? 'bg-deep text-white'
+                          : 'border border-line bg-white text-ink'
+                      }`}
                     >
-                      {level}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </Reveal>
-          ))}
+                      <span
+                        className={`grid size-11 place-items-center rounded-lg ${
+                          dark ? 'bg-white/10 text-lavender' : 'bg-lavender-soft text-royal'
+                        }`}
+                      >
+                        <Icon aria-hidden size={21} strokeWidth={1.7} />
+                      </span>
+
+                      <h3 className={`h3 mt-6 ${dark ? 'text-white' : 'text-ink'}`}>{title}</h3>
+                      <p className={`mt-1 text-[13px] font-medium ${dark ? 'text-white/55' : 'text-muted'}`}>
+                        {levels.length} admission levels
+                      </p>
+
+                      <p className={`body mt-5 text-[15px] ${dark ? 'text-white/70' : 'text-muted'}`}>{description}</p>
+
+                      <ul className="mt-7 flex flex-wrap gap-2" aria-label={`${title} levels`}>
+                        {levels.map((level) => (
+                          <li
+                            key={level}
+                            className={`rounded-md px-2.5 py-1.5 text-[12.5px] font-semibold tabular-nums ${
+                              dark
+                                ? 'bg-white/[0.08] text-lavender'
+                                : 'border border-line bg-mist text-deep'
+                            }`}
+                          >
+                            {level}
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  </Reveal>
+                );
+              })}
+            </ul>
+          </div>
         </div>
 
         <Reveal delay={0.2}>
-          <div
-            role="note"
-            className="mx-auto mt-8 flex max-w-5xl items-start gap-3 rounded-2xl border border-[#d9d0f7] bg-white/70 px-5 py-4 text-sm leading-relaxed text-muted backdrop-blur"
-          >
-            <Info aria-hidden size={18} className="mt-0.5 shrink-0 text-royal" />
-            <p>
+          <div role="note" className="mt-12 flex items-start gap-3 border-t border-line pt-6">
+            <Info aria-hidden size={17} className="mt-0.5 shrink-0 text-royal" />
+            <p className="text-[13.5px] leading-relaxed text-muted">
               <strong className="font-semibold text-ink">Important: </strong>
               Eligibility, assessment requirements and placement depend on the official Singapore MOE process and
               applicable criteria.

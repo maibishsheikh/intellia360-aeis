@@ -168,7 +168,14 @@ export default function EnquiryForm() {
           onChange={(e) => update('level', e.target.value)}
           aria-invalid={Boolean(errors.level)}
           aria-describedby={describedBy('level')}
-          className="field appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2220%22 height=%2220%22 fill=%22none%22 stroke=%22%236a3cf0%22 stroke-width=%222%22 viewBox=%220 0 24 24%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:18px] bg-[position:right_1rem_center] bg-no-repeat pr-11"
+          className="field appearance-none pl-3 pr-9 text-[13px] sm:pl-4 sm:pr-11 sm:text-[15px]"
+          style={{
+            backgroundImage:
+              "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%236a3cf0' stroke-width='2' viewBox='0 0 24 24'><path d='m6 9 6 6 6-6'/></svg>\")",
+            backgroundRepeat: 'no-repeat',
+            backgroundSize: '18px',
+            backgroundPosition: 'right 1rem center',
+          }}
         >
           <option value="" disabled>
             Select the level your child is preparing for

@@ -32,7 +32,7 @@ export default function FinalCTA() {
           <span className="eyebrow text-lavender">
             <span aria-hidden className="h-px w-6 bg-lavender" /> Get started
           </span>
-          <h2 id="contact-title" className="mt-4 text-balance text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl">
+          <h2 id="contact-title" className="h2 mt-5 text-balance">
             Give Your Child a Confident Start Towards Singapore School Admission
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-white/80">
@@ -63,7 +63,7 @@ export default function FinalCTA() {
         </Reveal>
 
         <Reveal delay={0.15} className="lg:col-span-6">
-          <div id="enquiry" className="scroll-mt-28 rounded-[2rem] bg-white p-6 text-ink shadow-float sm:p-9">
+          <div id="enquiry" className="scroll-mt-28 rounded-[1.25rem] bg-white p-6 text-ink shadow-float sm:p-9">
             <EnquiryForm />
           </div>
         </Reveal>
