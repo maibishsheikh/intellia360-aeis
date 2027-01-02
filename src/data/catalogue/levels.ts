@@ -26,9 +26,9 @@ export const levels: LearningLevel[] = [
     label: "Primary 3",
     schoolStage: "primary",
     sortOrder: 3,
-    availability: "coming-soon",
-    description: "The next level in authoring. Modules will appear here as they are reviewed and released.",
-    availabilityNote: "Coming soon",
+    availability: "available",
+    description: "Five standalone Primary 3 English modules are now live — Reading, Vocabulary & Spelling, Cloze & Editing, Listening & Oral, and Writing & Composition. Mathematics follows in the next release.",
+    availabilityNote: "Available now",
   },
   {
     id: "primary-4",

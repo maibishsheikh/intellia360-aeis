@@ -1,0 +1,77 @@
+export const LESSON_BADGES = {
+  'lesson-01': { id: 'badge-l01', title: 'Story Listener', color: '#6A3CF0', emoji: '📖' },
+  'lesson-02': { id: 'badge-l02', title: 'Detail Detective', color: '#5B46E8', emoji: '🔍' },
+  'lesson-03': { id: 'badge-l03', title: 'Direction Pro', color: '#1F5FBF', emoji: '🧭' },
+  'lesson-04': { id: 'badge-l04', title: 'Sequence Master', color: '#7C3AED', emoji: '🧩' },
+  'lesson-05': { id: 'badge-l05', title: 'Quiz Champion', color: '#4338CA', emoji: '🏆' },
+  'lesson-06': { id: 'badge-l06', title: 'Pronunciation Champion', color: '#0F766E', emoji: '🗣️' },
+  'lesson-07': { id: 'badge-l07', title: 'Expression Star', color: '#0D9488', emoji: '🎭' },
+  'lesson-08': { id: 'badge-l08', title: 'Picture Explorer', color: '#0891B2', emoji: '🖼️' },
+  'lesson-09': { id: 'badge-l09', title: 'Super Describer', color: '#059669', emoji: '✨' },
+  'lesson-10': { id: 'badge-l10', title: 'Opinion Leader', color: '#B45309', emoji: '💡' },
+  'lesson-11': { id: 'badge-l11', title: 'Sentence Builder', color: '#0284C7', emoji: '📝' },
+  'lesson-12': { id: 'badge-l12', title: 'Conversation Hero', color: '#0F766E', emoji: '💬' },
+};
+
+export const MILESTONE_BADGES = [
+  {
+    id: 'milestone-listening',
+    title: 'Listening Explorer',
+    description: 'Complete all 5 Listening Skills lessons (Lessons 1–5).',
+    color: '#6A3CF0',
+    emoji: '🎧',
+    type: 'topic',
+    topicId: 'listening',
+  },
+  {
+    id: 'milestone-speaking',
+    title: 'Speaking Superstar',
+    description: 'Complete all 7 Speaking Skills lessons (Lessons 6–12).',
+    color: '#0F766E',
+    emoji: '🎤',
+    type: 'topic',
+    topicId: 'speaking',
+  },
+  {
+    id: 'milestone-story-detective',
+    title: 'Story Detective',
+    description: 'Complete Lessons 1, 4, and 5.',
+    color: '#5B46E8',
+    emoji: '🕵️',
+    type: 'lessons',
+    lessonIds: ['lesson-01', 'lesson-04', 'lesson-05'],
+  },
+  {
+    id: 'milestone-pronunciation',
+    title: 'Pronunciation Champion',
+    description: 'Complete Lessons 6 and 7.',
+    color: '#0D9488',
+    emoji: '🌟',
+    type: 'lessons',
+    lessonIds: ['lesson-06', 'lesson-07'],
+  },
+  {
+    id: 'milestone-conversation',
+    title: 'Conversation Hero',
+    description: 'Complete Lessons 10, 11, and 12.',
+    color: '#B45309',
+    emoji: '🤝',
+    type: 'lessons',
+    lessonIds: ['lesson-10', 'lesson-11', 'lesson-12'],
+  },
+  {
+    id: 'milestone-finale',
+    title: 'Grand Communication Champion',
+    description: 'Complete The Great English Communication Adventure finale!',
+    color: '#D97706',
+    emoji: '👑',
+    type: 'finale',
+  },
+];
+
+export const FINAL_BADGE = {
+  id: 'badge-final-p3',
+  title: 'Primary 3 Listening & Speaking Master',
+  description: 'Completed all 12 lessons and the Great English Communication Adventure!',
+  color: '#6A3CF0',
+};

@@ -14,6 +14,7 @@ import { levels } from "./levels";
 import { subjects } from "./subjects";
 import { primary2MathsModules } from "./modules/primary-2.maths";
 import { primary2EnglishModules } from "./modules/primary-2.english";
+import { primary3EnglishModules } from "./modules/primary-3.english";
 
 /** Honest coming-soon placeholder for a level × subject that has no content yet. */
 function comingSoon(levelId: string, subjectId: SubjectId, humanLevel: string): ModuleRecord {
@@ -62,12 +63,21 @@ const subjectIdsPerLevel: Record<string, SubjectId[]> = {
   "secondary-3": ["mathematics", "english"],               // planned
 };
 
+// Levels where specific subjects have real content (skip the shell for those).
+const realContent: Record<string, SubjectId[]> = {
+  "primary-2": ["mathematics", "english"],
+  "primary-3": ["english"],
+};
+
 const shellModules: ModuleRecord[] = [];
 for (const level of levels) {
-  if (level.id === "primary-2") continue;
   const subjectIds = subjectIdsPerLevel[level.id] ?? [];
+  const covered = realContent[level.id] ?? [];
   const factory = level.availability === "planned" ? planned : comingSoon;
-  for (const sid of subjectIds) shellModules.push(factory(level.id, sid, level.label));
+  for (const sid of subjectIds) {
+    if (covered.includes(sid)) continue;
+    shellModules.push(factory(level.id, sid, level.label));
+  }
 }
 
 export const catalogue: CatalogueRegistry = {
@@ -77,7 +87,12 @@ export const catalogue: CatalogueRegistry = {
     return a.sortOrder - b.sortOrder;
   }),
   subjects: [...subjects].sort((a, b) => a.sortOrder - b.sortOrder),
-  modules: [...primary2MathsModules, ...primary2EnglishModules, ...shellModules],
+  modules: [
+    ...primary2MathsModules,
+    ...primary2EnglishModules,
+    ...primary3EnglishModules,
+    ...shellModules,
+  ],
 };
 
 /* -------------------- Lookup helpers -------------------- */

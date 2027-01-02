@@ -1,0 +1,54 @@
+:root {
+  /* Intellia P3 Vocabulary & Spelling — Violet, Teal & Warm Amber Tokens */
+  --bg-page-top: #f7f5ff;
+  --bg-page-mid: #f7f5ff;
+  --bg-page-end: #f7f5ff;
+
+  --purple-deep: #24213d;
+  --purple-dark: #4a38c4;
+  --purple-primary: #5b49db;
+  --purple-bright: #6d5ce7;
+  --purple-soft: #f4f2ff;
+  --purple-border: #d5cefc;
+
+  --teal: #0f766e;
+  --teal-soft: #edfcf9;
+  --blue: #5b49db;
+  --blue-soft: #eae6fe;
+  --amber: #b45309;
+  --amber-soft: #fff9ee;
+  --rose: #be123c;
+  --rose-soft: #fff1f2;
+  --emerald: #0f766e;
+  --emerald-soft: #edfcf9;
+
+  --surface: #ffffff;
+  --surface-warm: #fff9ee;
+  --surface-muted: #fbf9ff;
+  --text: #24213d;
+  --text-body: #3a3656;
+  --text-muted: #5c577a;
+  --border: #e7e2f6;
+  --border-warm: #fed79b;
+
+  --color-success: #0f766e;
+  --color-success-soft: #edfcf9;
+  --color-retry: #b45309;
+  --color-retry-soft: #fff9ee;
+
+  --font-body: 'Andika', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Fredoka', 'Andika', system-ui, -apple-system, sans-serif;
+
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 3px 12px rgba(36, 33, 61, 0.05);
+  --shadow-card: 0 12px 32px rgba(91, 73, 219, 0.08);
+  --shadow-cta: 0 8px 20px rgba(91, 73, 219, 0.24);
+  --shadow-focus: 0 0 0 3px #fed79b, 0 0 0 6px #5b49db;
+  --ease-ui: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  --max-width: 1180px;
+}

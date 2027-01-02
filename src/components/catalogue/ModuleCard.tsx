@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight, ExternalLink, Clock, Lock,
   Blocks, PlusCircle, Grid3x3, Shapes, Puzzle,
-  BookOpen, PencilRuler, PenLine, Ear, Mic,
+  BookOpen, PencilRuler, PenLine, Ear, Mic, SpellCheck, BookA,
   Calculator, Brain, type LucideIcon,
 } from "lucide-react";
 import type { LearningLevel, LearningSubject, ModuleRecord } from "@/data/catalogue/types";
@@ -23,6 +23,8 @@ const icons: Record<string, LucideIcon> = {
   "pen-line": PenLine,
   ear: Ear,
   mic: Mic,
+  "spell-check": SpellCheck,
+  "book-a": BookA,
   calculator: Calculator,
   brain: Brain,
 };

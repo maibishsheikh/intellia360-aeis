@@ -1,0 +1,208 @@
+// 12 original, child-friendly Story Spotlights (one per P3 Writing & Composition unit)
+// Lets learners observe real composition craft in action before practising rules.
+export const LESSON_STORIES = {
+  'sentence-construction': {
+    badge: 'SVO Spotlight',
+    title: 'Morning Rush at the Gate',
+    image: './assets/classroom-story-scene.jpg',
+    caption: 'Spot how clear Subject + Verb + Object blocks keep every sentence complete!',
+    lines: [
+      { before: '', clue: 'Mei Ling zipped', after: ' her purple backpack tightly.' },
+      { before: 'At the school gate, ', clue: 'the cheerful prefect greeted', after: ' every pupil with a wave.' },
+      { before: 'Suddenly, ', clue: 'a gust of wind blew', after: ' Ethan’s worksheet across the courtyard.' },
+      { before: '', clue: 'Because Mei Ling reacted quickly,', after: ' she caught the fluttering sheet before it landed in a puddle.' },
+    ],
+    notice: [
+      'Every line has a clear Subject + Verb + Object ("Mei Ling zipped her purple backpack").',
+      'No fragments! "Because Mei Ling reacted quickly," is completed by a main clause.',
+      'Each sentence starts with a capital letter and ends cleanly with a full stop.',
+    ],
+  },
+  'expanding-sentences': {
+    badge: '5W1H Spotlight',
+    title: 'The Shivering Puppy by the Bench',
+    image: './assets/park-lost-puppy-scene.jpg',
+    caption: 'See how adjectives, adverbs, and When/Where/Why details bring a simple sentence to life!',
+    lines: [
+      { before: '', clue: 'Late yesterday afternoon,', after: ' Siti and Ethan strolled ', clue2: 'slowly', after2: ' past the playground.' },
+      { before: 'Beneath a wooden bench, ', clue: 'a tiny, shivering brown puppy', after: ' whimpered ', clue2: 'pitifully', after2: '.' },
+      { before: 'Ethan knelt ', clue: 'gently beside the frightened pup', after: ' ', clue2: 'to check its shiny blue collar', after2: '.' },
+      { before: 'Moments later, they discovered a phone number ', clue: 'neatly printed on the silver tag', after: '.' },
+    ],
+    notice: [
+      'When + Where details ("Late yesterday afternoon", "Beneath a wooden bench") set the scene.',
+      'Vivid adjectives ("tiny, shivering brown") and adverbs ("slowly", "pitifully", "gently") enrich nouns and verbs.',
+      '"to check its shiny blue collar" answers WHY Ethan knelt down.',
+    ],
+  },
+  'meaningful-paragraphs': {
+    badge: 'Paragraph Burger',
+    title: 'A Peaceful Morning at the Garden',
+    image: './assets/proofreading-desk-scene.jpg',
+    caption: 'Notice how every sentence in this paragraph supports one single main idea!',
+    lines: [
+      { before: 'Topic: ', clue: 'Last Saturday, our class enjoyed an unforgettable morning at the Eco-Garden.', after: '' },
+      { before: 'Detail 1: ', clue: 'First, orange butterflies fluttered', after: ' above rows of blooming red hibiscus.' },
+      { before: 'Detail 2: ', clue: 'After that, we sketched leafy ferns', after: ' and measured how tall our bean plants had grown.' },
+      { before: 'Closing: ', clue: 'By the time we returned to class,', after: ' everyone felt proud of caring for our little green corner.' },
+    ],
+    notice: [
+      'Top Bun: Topic sentence clearly introduces the Eco-Garden visit.',
+      'Fillings: Both supporting details stay 100% on topic (butterflies, ferns, bean plants).',
+      'Bottom Bun: Closing sentence wraps up how the class felt.',
+    ],
+  },
+  'picture-description': {
+    badge: 'Picture Detective',
+    title: 'Kindness Under the Yellow Umbrella',
+    image: './assets/rainy-bus-stop-scene.jpg',
+    caption: 'Observe the setting, characters, actions, and facial expressions in the bus-stop illustration!',
+    lines: [
+      { before: 'Setting: ', clue: 'Under dark, stormy clouds,', after: ' fat raindrops splashed onto the bus-stop pavement.' },
+      { before: 'Character & Action: ', clue: 'A kind boy in school uniform tilted', after: ' his bright yellow umbrella over an elderly lady.' },
+      { before: 'Props & Clues: ', clue: 'Clutching two bulging grocery bags,', after: ' the auntie stepped carefully past a glistening puddle.' },
+      { before: 'Emotion: ', clue: 'A warm, relieved smile', after: ' lit up her wrinkled face as the green bus approached.' },
+    ],
+    notice: [
+      'Setting (stormy clouds, wet pavement) + Background (approaching bus) frame the scene.',
+      'Exact verbs ("tilted", "clutching", "stepped") replace dull "I can see..." lines.',
+      '"warm, relieved smile" describes the emotion shown on the auntie’s face.',
+    ],
+  },
+  'picture-composition': {
+    badge: '4-Picture Plan',
+    title: 'The Rainy Picnic Surprise (Singapore P3 Format)',
+    image: './assets/four-frame-picnic-scene.jpg',
+    caption: 'Follow how all four pictures flow smoothly into one story using helping words!',
+    lines: [
+      { before: 'Pic 1: ', clue: 'On a breezy morning,', after: ' Amir’s family packed sandwiches and fruit into a woven picnic basket.' },
+      { before: 'Pic 2: ', clue: 'Just as they spread their mat,', after: ' charcoal-grey storm clouds gathered and heavy rain poured down.' },
+      { before: 'Pic 3: ', clue: 'Hurrying beneath a nearby pavilion,', after: ' they laughed and shared their snacks while watching the downpour.' },
+      { before: 'Pic 4: ', clue: 'Soon, a shimmering rainbow arched across the sky,', after: ' ending their unexpected adventure on a cheerful note.' },
+    ],
+    notice: [
+      'All four frames connect seamlessly — without ever writing "In Picture 1..." or "In Picture 2...".',
+      'Word bank gems ("breezy", "charcoal-grey", "pavilion", "downpour", "shimmering") fit naturally.',
+      'Clear Beginning → Problem → Action → Happy Ending structure.',
+    ],
+  },
+  'story-sequencing': {
+    badge: 'Sequence Flow',
+    title: 'Five Steps to Rescue a Lost Kite',
+    image: './assets/rainy-bus-stop-scene.jpg',
+    caption: 'Spot the sequence connectors that guide the reader cleanly from First to Finally!',
+    lines: [
+      { before: '', clue: 'First,', after: ' a sudden gust tugged Ravi’s diamond kite high into a rambutan tree.' },
+      { before: '', clue: 'Next,', after: ' his elder brother gently fetched a long wooden pole from the shed.' },
+      { before: '', clue: 'After that,', after: ' Ravi guided the tip carefully until the tangled string slipped free.' },
+      { before: '', clue: 'Finally,', after: ' the kite floated safely down into Ravi’s cheering hands!' },
+    ],
+    notice: [
+      'Every event happens in strict cause-and-effect order (tangled → fetch pole → untangle → catch).',
+      'Varied connectors ("First,", "Next,", "After that,", "Finally,") replace repetitive "Then...".',
+      'A comma sits neatly right after each opening connector.',
+    ],
+  },
+  'creative-story': {
+    badge: 'Creative Twist',
+    title: 'The Secret Inside the Library Book',
+    image: './assets/dialogue-stage-scene.jpg',
+    caption: 'Look for the "What if...?" spark, character reaction, and meaningful ending!',
+    lines: [
+      { before: 'What if…? ', clue: 'When Jia Hui opened a dusty storybook,', after: ' a tiny hand-drawn map fluttered onto her lap.' },
+      { before: 'Character trait: ', clue: 'Curious yet careful,', after: ' she invited her best friend Ethan to follow the clues towards the school garden.' },
+      { before: 'Discovery: ', clue: 'Beneath an old flowerpot,', after: ' they uncovered a time capsule left by Primary Three pupils ten years ago!' },
+      { before: 'Meaningful ending: ', clue: 'Handing the treasure to the proud librarian,', after: ' the friends promised to bury their own class letter for future pupils.' },
+    ],
+    notice: [
+      'The "What if...?" spark turns an ordinary library visit into an exciting discovery.',
+      '2–3 characters ("curious yet careful" Jia Hui + Ethan) stay at the centre of the action.',
+      'The circle-back ending feels warm and earned — no "it was all a dream" shortcut!',
+    ],
+  },
+  'descriptive-writing': {
+    badge: '5 Senses & Show',
+    title: 'Breakfast at the Bustling Market',
+    image: './assets/hawker-market-scene.jpg',
+    caption: 'Spot the sight, sound, smell, taste, and Show-Don’t-Tell clues!',
+    lines: [
+      { before: 'Sight & Sound: ', clue: 'Crimson lanterns swayed overhead', after: ' while sizzling woks clanged briskly at the corner stall.' },
+      { before: 'Smell & Touch: ', clue: 'Fragrant, piping-hot soup steamed', after: ' against Siti’s rosy cheeks.' },
+      { before: 'Show, don’t tell: ', clue: 'Amir’s eyes sparkled and his mouth watered', after: ' as he gazed at the golden mangoes.' },
+      { before: 'Strong verb: ', clue: 'Grinning from ear to ear, he devoured', after: ' his sweet mango slice in seconds.' },
+    ],
+    notice: [
+      'Sensory details ("crimson lanterns", "sizzling woks", "fragrant soup") replace flat "very nice".',
+      '"eyes sparkled and his mouth watered" SHOWS excitement without saying "he was excited".',
+      'Strong verbs ("swayed", "clanged", "devoured") pack energy into every line.',
+    ],
+  },
+  'narrative-writing': {
+    badge: '100+ Word Model',
+    title: 'The Kind Deed at Sunset Park (112 Words)',
+    image: './assets/park-lost-puppy-scene.jpg',
+    caption: 'Read this complete Primary 3 narrative in consistent past tense (~112 words)!',
+    lines: [
+      { before: 'Beginning (28w): ', clue: 'Last Saturday evening,', after: ' Mei Ling and her brother Ethan strolled along the breezy park path, admiring the golden sky as families cycled happily past.' },
+      { before: 'Middle 1 (31w): ', clue: 'Suddenly, a soft whimper echoed', after: ' from beneath a wooden bench. Peering underneath, Mei Ling spotted a shivering brown puppy tangled in its long blue leash.' },
+      { before: 'Middle 2 (28w): ', clue: '“Poor little fellow!”', after: ' Ethan whispered gently, freeing the knot before reading the phone number printed on its shiny collar tag.' },
+      { before: 'Ending (25w): ', clue: 'Minutes later, a relieved lady hurried over,', after: ' hugged her pet tightly, and thanked the two siblings warmly for their quick kindness.' },
+    ],
+    notice: [
+      'Every narration verb stays locked in past tense ("strolled", "echoed", "spotted", "freed", "thanked").',
+      'Coherent ~112-word P3 flow across Beginning (28w) → Middle (59w) → Ending (25w).',
+      'Blends sensory detail ("golden sky", "shivering"), dialogue, and a warm resolution.',
+    ],
+  },
+  'beginning-middle-ending': {
+    badge: 'Story Mountain',
+    title: 'Climbing the Story Mountain',
+    image: './assets/four-frame-picnic-scene.jpg',
+    caption: 'Follow the hook at the start, rising tension at the climax, and neat resolution!',
+    lines: [
+      { before: 'Hook: ', clue: 'SPLASH!', after: ' An icy raindrop landed squarely on Afiq’s nose just as he bit into his sandwich.' },
+      { before: 'Problem: ', clue: 'Within seconds, howling winds threatened', after: ' to blow the family’s picnic mat across the wet grass.' },
+      { before: 'Climax: ', clue: 'Working as a swift team,', after: ' Mum grabbed the basket while Afiq and Dad rescued the flapping cloth just before a puddle soaked it!' },
+      { before: 'Resolution: ', clue: 'Huddled dry inside the wooden pavilion,', after: ' they laughed heartily, realising that unexpected storms can still make sweet memories.' },
+    ],
+    notice: [
+      'Opening Hook ("SPLASH!") drops the reader right into the action — no morning-routine fluff.',
+      'Problem builds directly to the Climax (rescuing the basket and mat in the storm).',
+      'Resolution brings relief, warmth, and a clear takeaway.',
+    ],
+  },
+  'dialogue-writing': {
+    badge: 'Dialogue Craft',
+    title: 'Whispers in the School Garden',
+    image: './assets/dialogue-stage-scene.jpg',
+    caption: 'Check the speech marks, commas inside quotes, new speaker lines, and vivid reporting verbs!',
+    lines: [
+      { before: 'Speaker 1: ', clue: '“Look at the tiny chrysalis on that leaf!”', after: ' ', clue2: 'whispered', after2: ' Maya excitedly.' },
+      { before: 'Speaker 2 (new line): ', clue: 'Ethan leaned closer and ', after: '', clue2: 'gasped, “Do you think it will hatch today?”', after2: '' },
+      { before: 'Speaker 1 (new line): ', clue: '“Let’s check again after recess,”', after: ' Maya ', clue2: 'suggested', after2: ' with a bright grin.' },
+      { before: 'Speaker 2 (new line): ', clue: '“Good idea, but let’s walk quietly!”', after: ' ', clue2: 'reminded', after2: ' Ethan.' },
+    ],
+    notice: [
+      'Every spoken sentence is hugged by “...” with punctuation (?, !, ,) kept INSIDE the closing mark.',
+      'Each new speaker starts on a fresh line.',
+      'Vivid reporting verbs ("whispered", "gasped", "suggested", "reminded") replace plain "said".',
+    ],
+  },
+  'editing-proofreading': {
+    badge: 'CUPS Proofread',
+    title: 'Polishing a Draft Before Hand-In',
+    image: './assets/proofreading-desk-scene.jpg',
+    caption: 'Compare how fixing capitals, British spelling, punctuation, and tense transforms a paragraph!',
+    lines: [
+      { before: 'Draft error: ', clue: 'on sunday i went to my favorite park and see a tiny puppy.', after: ' (4 slips!)' },
+      { before: 'Fixed Capitals: ', clue: 'On Sunday, I', after: ' went to my... (Capitalise "On", "Sunday", "I", plus comma!).' },
+      { before: 'Fixed British Spelling & Tense: ', clue: 'favourite', after: ' park and ', clue2: 'saw', after2: ' a tiny puppy.' },
+      { before: 'Final Check: ', clue: 'On Sunday, I went to my favourite park and saw a tiny puppy.', after: ' — Crisp and error-free!' },
+    ],
+    notice: [
+      'C (Capitals): Sentence starts, days ("Sunday"), and "I" are always capitalised.',
+      'U & Tense: "see" jumps to present tense — fix it to past tense "saw".',
+      'P & S: Add the comma after "On Sunday," and spell "favourite" in British English.',
+    ],
+  },
+};
